@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoftNest Product</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #fffafc;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.images {
+  flex: 1;
+  min-width: 300px;
+}
+
+.main-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.thumb {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb img {
+  width: 60px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.details {
+  flex: 1;
+  padding: 20px;
+}
+
+h1 {
+  color: #ff6fa5;
+}
+
+.price {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+button {
+  background: #ff6fa5;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #ff4d8d;
+}
+
+/* Mobile */
+@media(max-width: 768px){
+  .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <div class="images">
+    <img id="mainImage" class="main-img">
+    <div id="thumbnails" class="thumb"></div>
+  </div>
+
+  <div class="details">
+    <h1 id="name"></h1>
+    <div class="price" id="price"></div>
+    <p id="description"></p>
+
+    <button>Buy Now</button>
+  </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id');
+
+fetch('products.json')
+  .then(res => res.json())
+  .then(data => {
+    const product = data.find(p => p.id == productId);
+
+    document.getElementById('name').innerText = product.name;
+    document.getElementById('price').innerText = product.price;
+    document.getElementById('description').innerText = product.description;
+
+    document.getElementById('mainImage').src = product.images[0];
+
+    const thumbs = document.getElementById('thumbnails');
+
+    product.images.forEach(img => {
+      let image = document.createElement('img');
+      image.src = img;
+
+      image.onclick = () => {
+        document.getElementById('mainImage').src = img;
+      };
+
+      thumbs.appendChild(image);
+    });
+  });
+</script>
+
+</body>
+</html>
