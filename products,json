@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Cute Bunny Plush",
+    "price": "৳850",
+    "description": "Super soft and adorable bunny doll perfect for gifting.",
+    "images": [
+      "images/bunny1.jpg",
+      "images/bunny2.jpg",
+      "images/bunny3.jpg",
+      "images/bunny4.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Teddy Bear Soft Toy",
+    "price": "৳1200",
+    "description": "Premium teddy bear with ultra-soft fabric.",
+    "images": [
+      "images/teddy1.jpg",
+      "images/teddy2.jpg",
+      "images/teddy3.jpg",
+      "images/teddy4.jpg"
+    ]
+  }
+]
